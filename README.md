@@ -72,3 +72,19 @@ Production-збірка: `npm run build`; локальний перегляд: `
 - Одночасні вкладки використовують повні snapshots: останній запис може перезаписати зміни іншої вкладки. Автоматична синхронізація між вкладками не реалізована.
 
 Перевірка: `npm run build`, потім `npm run preview`. Для офлайн-запуску спершу відкрийте production-версію онлайн та дочекайтеся активації service worker. База прив’язана до адреси, браузера й профілю; очищення даних сайту видаляє локальні записи. Звіти та результати перевірок зберігаються лише поза репозиторієм.
+
+## Практична робота №9 (2-12.pdf)
+
+Окремий демонстраційний Worker: https://github.com/wooxyyy/taskflow-api. Клонуйте його поруч із цим проєктом, виконайте `npm ci` та `npm run dev` в обох каталогах. API працює на localhost:8787, Vite — localhost:5173.
+
+Новий `src/services/taskflowApi.js` містить `getHealth`, `getTasks`, `getTask`, `validateTask`, `getStats`. Він підтримує фільтри status/search/priority, limit/offset, HTTP-помилки з `status` та `details`, тайм-аут через AbortController (10000 мс, налаштовується через `timeoutMs`). Адреса API задається `VITE_TASKFLOW_API_URL`. Приклад у Chrome Console:
+
+```js
+const api = await import('/src/services/taskflowApi.js')
+await api.getTasks({ priority: 'high', limit: 1, offset: 0 })
+await api.validateTask({ title: 'Перевірити HTTP API' }, { timeoutMs: 5000 })
+```
+
+Виконано всі 5 додаткових завдань: priority, пагінація, `/api/stats`, тайм-аут, документація контракту в README API. API не змінює Pinia та IndexedDB; компоненти й маршрути інтерфейсу не змінювалися. За PDF API запускається локально; production API, D1 і авторизація не додаються.
+
+Наявний PWA: https://cross-platform-development.daliborvacek408.workers.dev/.
