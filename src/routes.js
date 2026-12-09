@@ -3,7 +3,9 @@ import TasksPage from './pages/TasksPage.vue';
 import AboutPage from './pages/AboutPage.vue';
 import HelpPage from './pages/HelpPage.vue';
 import SettingsPage from './pages/SettingsPage.vue';
+import ServerDataPage from './pages/ServerDataPage.vue';
 const routes = [
+{ path: '/server-data/', component: ServerDataPage },
 { path: '/', component: HomePage },
 { path: '/tasks/', component: TasksPage },
 

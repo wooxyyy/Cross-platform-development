@@ -33,3 +33,5 @@ dev-dist
 # Reports and verification artifacts stay outside the project
 reports/
 output/
+
+!.env.example

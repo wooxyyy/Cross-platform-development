@@ -88,3 +88,13 @@ await api.validateTask({ title: 'Перевірити HTTP API' }, { timeoutMs: 
 Виконано всі 5 додаткових завдань: priority, пагінація, `/api/stats`, тайм-аут, документація контракту в README API. API не змінює Pinia та IndexedDB; компоненти й маршрути інтерфейсу не змінювалися. За PDF API запускається локально; production API, D1 і авторизація не додаються.
 
 Наявний PWA: https://cross-platform-development.daliborvacek408.workers.dev/.
+
+## Практична робота №10 (2-13.pdf)
+
+Окремий екран `/server-data/` доступний із головної за посиланням «Серверні дані». Він використовує `src/services/d1-client.js` та CRUD API з локальною D1 у сусідньому репозиторії [taskflow-api](https://github.com/wooxyyy/taskflow-api). Pinia, IndexedDB і локальні завдання не синхронізуються з серверними.
+
+Скопіюйте `.env.example` у `.env.local` (збережіть інші змінні, якщо файл уже є). Запустіть міграції та Worker за README API, а клієнт — `npm run dev -- --port 5173 --strictPort`. API: localhost:8787. Підтримуються UUID, UTC timestamps, PUT, видалення проєкту без втрати завдань, дедлайни, фільтр статусу, пошук за назвою, статистика та обмежена пагінація. Усі 6 додаткових завдань виконано.
+
+Серверний контракт має статус `in_progress`, окремий від локального `progress`. Клієнт №9 збережено без змін. Worker працює лише локально: незахищений CRUD API в цій роботі не публікується. У production PWA доступ до локального API не налаштований; для роботи серверного екрана використовуйте локальний Vite origin. Публікація фронтенду не додає серверної синхронізації.
+
+Перевірка збірки: `npm run build`. Результати HTTP/Chrome/SQL, перевірка перезапуску й PDF-звіт — лише поза проєктом у `~/Downloads/TaskFlow-reports/practice10/`.
