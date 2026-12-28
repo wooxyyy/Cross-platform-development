@@ -98,3 +98,10 @@ await api.validateTask({ title: 'Перевірити HTTP API' }, { timeoutMs: 
 Серверний контракт має статус `in_progress`, окремий від локального `progress`. Клієнт №9 збережено без змін. Worker працює лише локально: незахищений CRUD API в цій роботі не публікується. У production PWA доступ до локального API не налаштований; для роботи серверного екрана використовуйте локальний Vite origin. Публікація фронтенду не додає серверної синхронізації.
 
 Перевірка збірки: `npm run build`. Результати HTTP/Chrome/SQL, перевірка перезапуску й PDF-звіт — лише поза проєктом у `~/Downloads/TaskFlow-reports/practice10/`.
+
+## Практична №12
+Клонуйте поруч taskflow-api та Cross-platform-development, обидва з practical-12-pwa.
+Після npm ci в обох каталогах у клієнті виконайте npx wrangler d1 migrations apply DB --local,
+npm run build і npm run local. В іншому терміналі клієнта виконайте npm test.
+Один Worker використовує ../taskflow-api/src/index.js і dist. Локальний порт 8792.
+На спільному комп’ютері використовуйте окремі профілі. IndexedDB розділяє знімки та чергу за власником.

@@ -6,14 +6,20 @@
     "directory": "./dist",
     "not_found_handling": "single-page-application",
     "run_worker_first": [
+      "/api",
       "/api/*"
     ]
   },
-  "main": "worker/index.js",
-  "services": [
+  "main": "../taskflow-api/src/index.js",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "d1_databases": [
     {
-      "binding": "API",
-      "service": "taskflow-api"
+      "binding": "DB",
+      "database_name": "taskflow-db",
+      "database_id": "826968b5-fb9d-483d-a135-f962109def32",
+      "migrations_dir": "../taskflow-api/migrations"
     }
   ]
 }
