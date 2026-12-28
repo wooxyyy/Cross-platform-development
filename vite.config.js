@@ -38,6 +38,7 @@ purpose: 'any maskable',
 },
 
 workbox: {
+navigateFallbackDenylist: [/^\/api(?:\/|$)/],
 navigateFallback: '/index.html',
 globPatterns: [
 '**/*.{html,js,css,png,svg,ico,woff2}',
