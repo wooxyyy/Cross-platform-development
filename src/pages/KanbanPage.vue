@@ -1,4 +1,5 @@
 <script setup>
+import { isStatusConflict } from '../services/statusConflict.js'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { readBoard, enqueue, settle } from '../services/boardDb.js'
 import { syncBoard } from '../services/syncBoard.js'
@@ -13,6 +14,7 @@ const pending = ref([])
 const online = ref(navigator.onLine)
 const busy = ref(false)
 const error = ref('')
+const conflictCount = computed(() => pending.value.filter(isStatusConflict).length)
 const issues = computed(() => pending.value.filter(e => e.issue))
 const waiting = computed(() => new Map(pending.value.filter(e => !e.issue).map(e => [e.taskId, e.status])))
 const channel = new BroadcastChannel('taskflow-board-' + owner)
@@ -70,7 +72,7 @@ onUnmounted(() => {
   <main class="board">
     <header><h1>Дошка завдань</h1><button @click="auth.logout().catch(e => error = e.message)">Вийти</button></header>
     <p>{{ auth.user.email }}</p>
-    <header><strong>{{ online ? 'Онлайн' : 'Офлайн' }} · У черзі: {{ pending.length }}</strong>
+    <header><strong>{{ online ? 'Онлайн' : 'Офлайн' }} · У черзі: {{ pending.length }} · Конфліктів: {{ conflictCount }}</strong>
       <button :disabled="busy || !online" @click="sync">Синхронізувати</button></header>
     <p v-if="error" role="alert">{{ error }}</p>
     <article v-for="edit in issues" :key="edit.key" role="alert">
